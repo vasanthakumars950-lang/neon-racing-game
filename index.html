@@ -34,7 +34,17 @@
  <div class="pad"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button></div>
  <div class="pedals"><button class="ctrl nitro" data-key="nitro">NITRO</button><div><button class="ctrl" data-key="brake">▼</button><button class="ctrl" data-key="gas">▲</button></div></div>
 </div>
-<div id="start"><div class="panel"><h1>NEON<br><b>RUSH</b></h1><p>Own the night. Chase the perfect lap.<br>Accelerate, drift through the glow, and hit nitro on the straights.</p><button class="go" id="startBtn">START RACE</button></div></div>
+<div id="start"><div class="panel"><h1>NEON<br><b>RUSH</b></h1><p>Own the night. Chase the perfect lap.<br>Accelerate, drift through the glow, and hit nitro on the straights.</p><button class="go" id="startBtn" type="button">START RACE</button><p id="startStatus" role="status" aria-live="polite"></p></div></div>
+<script>
+window.__neonModuleReady=false;window.__neonStarted=false;
+document.getElementById('startBtn').addEventListener('click',function(){
+ if(window.__neonStarted)return;
+ if(!window.__neonModuleReady){document.getElementById('startStatus').textContent='Loading the race engine… please wait.';return;}
+ window.dispatchEvent(new Event('neon-race-start'));
+});
+window.addEventListener('error',function(e){document.getElementById('startStatus').textContent='Game error: '+(e.message||'Unable to start the 3D engine. Refresh and try again.');});
+window.addEventListener('unhandledrejection',function(e){document.getElementById('startStatus').textContent='Game loading error: '+(e.reason?.message||'Unable to load a game component.');});
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { Reflector } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js';
@@ -90,8 +100,9 @@ const keys={};let speed=0,angle=0,boost=100,lap=1,elapsed=0,started=false,prev=0
 addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyR')reset()});addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('.ctrl').forEach(b=>{const k=b.dataset.key;const on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on')},off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on')};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 function reset(){speed=0;angle=0;lastAngle=0;progress=0;lap=1;elapsed=0;player.position.set(0,.1,R);player.rotation.y=0}
-function start(){started=true;document.querySelector('#start').style.display='none';reset();prev=performance.now();requestAnimationFrame(loop)}
-document.querySelector('#startBtn').addEventListener('click',start);
+function start(){if(started)return;started=true;window.__neonStarted=true;document.querySelector('#start').style.display='none';reset();prev=performance.now();requestAnimationFrame(loop)}
+window.addEventListener('neon-race-start',start);
+window.__neonModuleReady=true;
 function loop(now){if(!started)return;const dt=Math.min((now-prev)/1000,.04);prev=now;elapsed+=dt;
 const gas=keys.ArrowUp||keys.KeyW||keys.gas,brake=keys.ArrowDown||keys.KeyS||keys.brake,left=keys.ArrowLeft||keys.KeyA||keys.left,right=keys.ArrowRight||keys.KeyD||keys.right,nitro=keys.Space||keys.nitro;
 if(gas)speed+=32*dt;else speed-=9*dt;if(brake)speed-=48*dt;const boosting=nitro&&boost>0&&speed>4;if(boosting){speed+=40*dt;boost=Math.max(0,boost-28*dt)}else boost=Math.min(100,boost+8*dt);speed=THREE.MathUtils.clamp(speed,-12,maxSpeed+(boosting?17:0));
