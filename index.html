@@ -103,7 +103,7 @@ const target=new THREE.Vector3(x-Math.sin(angle)*14,5.6,z-Math.cos(angle)*14);ca
 const rp=rain.geometry.attributes.position;for(let i=0;i<rainCount;i++){let y=rp.getY(i)-dt*42;if(y<0)y=58;rp.setY(i,y)}rp.needsUpdate=true;lightning.visible=(Math.sin(now*.00037)>.996);
 document.querySelector('#speed').textContent=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0');document.querySelector('#lap').textContent=Math.min(lap,3);document.querySelector('#timer').textContent=new Date(elapsed*1000).toISOString().slice(14,19)+'.'+Math.floor(elapsed*10)%10;document.querySelector('#boost').textContent=Math.round(boost);
 // Speed-reactive afterimage creates a restrained motion-blur trail without blurring the HUD.
-afterimage.uniforms.damp.value=boosting?.78:(Math.abs(speed)>38?.84:.93);
+afterimage.uniforms.damp.value = boosting ? 0.78 : (Math.abs(speed) > 38 ? 0.84 : 0.93);
 composer.render();requestAnimationFrame(loop)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloomPass.setSize(innerWidth,innerHeight)});
 player.position.set(0,.1,R);camera.position.set(0,8,R-13);camera.lookAt(0,1,R);
