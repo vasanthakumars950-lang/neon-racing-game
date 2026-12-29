@@ -60,7 +60,7 @@ const mat=(color,em=0,int=0,rough=.28)=>new THREE.MeshStandardMaterial({color,me
 
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({color:0x090817,roughness:1,metalness:0}));ground.rotation.x=-Math.PI/2;ground.position.y=-.35;scene.add(ground);
 // Baked-style neon bounce cards: static emissive light pools provide inexpensive ambient illumination.
-for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const glow=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.MeshBasicMaterial({map:bakedGlow,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.6}));glow.rotation.x=-Math.PI/2;glow.position.set(Math.cos(a)*R, -.29, Math.sin(a)*R);scene.add(glow)}
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const glow=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.MeshBasicMaterial({map:bakedGlow,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.6}));glow.rotation.x=-Math.PI/2;glow.position.set(Math.cos(a)*R, -.20, Math.sin(a)*R);scene.add(glow)}
 // A horizontal planar reflector below the road adds a glossy wet-night reflection.
 const mirror=new Reflector(new THREE.PlaneGeometry(150,150),{clipBias:.003,textureWidth:Math.min(1024,innerWidth),textureHeight:Math.min(1024,innerHeight),color:0x45455c});mirror.rotation.x=-Math.PI/2;mirror.position.y=-.24;scene.add(mirror);
 const R=64, trackW=17, track=new THREE.Mesh(new THREE.RingGeometry(R-trackW/2,R+trackW/2,160),new THREE.MeshStandardMaterial({color:0x24243b,map:asphaltTexture,metalness:.32,roughness:.48,emissive:0x080d20,emissiveIntensity:.5}));track.rotation.x=-Math.PI/2;track.position.y=0;scene.add(track);
