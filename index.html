@@ -45,6 +45,7 @@ document.getElementById('startBtn').addEventListener('click',function(){
 window.addEventListener('error',function(e){document.getElementById('startStatus').textContent='Game error: '+(e.message||'Unable to start the 3D engine. Refresh and try again.');});
 window.addEventListener('unhandledrejection',function(e){document.getElementById('startStatus').textContent='Game loading error: '+(e.reason?.message||'Unable to load a game component.');});
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { Reflector } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js';
